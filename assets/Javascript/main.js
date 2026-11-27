@@ -405,4 +405,124 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+  // ==============================================================
+  // CONTROLADOR SEQUENCIAL DA APRESENTAÇÃO EXECUTIVA (BOTÃO PRÓXIMO)
+  // ==============================================================
+  const floatingBtn = document.getElementById('next-step-floating-btn');
+  const floatingBtnLabel = document.getElementById('floating-btn-label');
+
+  if (floatingBtn) {
+    const presentationSteps = [
+      { type: 'scroll', target: '#objetivos', label: 'Objetivos DCO' },
+      { type: 'scroll', target: '#impacto-operacao', label: 'Resultados & Metas' },
+      { type: 'scroll', target: '#modulos', label: '6 Módulos' },
+      { type: 'scroll', target: '#fase-1-bloco', label: 'Fase 1: Motor Comercial' },
+      { type: 'tab', target: '#crm-campo', tabIndex: 0, pillClass: '.crm-tab-pill', label: 'CRM: Funil Kanban' },
+      { type: 'tab', target: '#crm-campo', tabIndex: 1, pillClass: '.crm-tab-pill', label: 'CRM: Check-in GPS' },
+      { type: 'tab', target: '#crm-campo', tabIndex: 2, pillClass: '.crm-tab-pill', label: 'CRM: Upload Fotos' },
+      { type: 'tab', target: '#propostas-bi', tabIndex: 0, pillClass: '.prop-tab-pill', label: 'Propostas: PDF Oficial' },
+      { type: 'tab', target: '#propostas-bi', tabIndex: 1, pillClass: '.prop-tab-pill', label: 'Propostas: WhatsApp' },
+      { type: 'tab', target: '#propostas-bi', tabIndex: 2, pillClass: '.prop-tab-pill', label: 'Propostas: Comissões' },
+      { type: 'scroll', target: '#fase-2-bloco', label: 'Fase 2: Captação Ativa' },
+      { type: 'tab', target: '#inteligencia-mercado', tabIndex: 0, pillClass: '.radar-tab-pill', label: 'Radar: Prospecção' },
+      { type: 'tab', target: '#inteligencia-mercado', tabIndex: 1, pillClass: '.radar-tab-pill', label: 'Radar: Desassistidas' },
+      { type: 'tab', target: '#inteligencia-mercado', tabIndex: 2, pillClass: '.radar-tab-pill', label: 'Radar: Roteirização' },
+      { type: 'tab', target: '#indicacoes', tabIndex: 0, pillClass: '.indica-tab-pill', label: 'Indicações: Link Próprio' },
+      { type: 'tab', target: '#indicacoes', tabIndex: 1, pillClass: '.indica-tab-pill', label: 'Indicações: Comissão' },
+      { type: 'tab', target: '#indicacoes', tabIndex: 2, pillClass: '.indica-tab-pill', label: 'Indicações: Notificação' },
+      { type: 'scroll', target: '#fase-3-bloco', label: 'Fase 3: Telemetria NOC' },
+      { type: 'tab', target: '#telemetria', tabIndex: 0, pillClass: '.noc-tab-pill', label: 'NOC: Zabbix & Grafana' },
+      { type: 'tab', target: '#telemetria', tabIndex: 1, pillClass: '.noc-tab-pill', label: 'NOC: Alertas WhatsApp' },
+      { type: 'tab', target: '#telemetria', tabIndex: 2, pillClass: '.noc-tab-pill', label: 'NOC: Portais Unificados' },
+      { type: 'tab', target: '#area-cliente', tabIndex: 0, pillClass: '.cliente-tab-pill', label: 'Pós-Venda: Relatório' },
+      { type: 'tab', target: '#area-cliente', tabIndex: 1, pillClass: '.cliente-tab-pill', label: 'Pós-Venda: Planos O&M' },
+      { type: 'tab', target: '#area-cliente', tabIndex: 2, pillClass: '.cliente-tab-pill', label: 'Pós-Venda: Retenção' },
+      { type: 'scroll', target: '#cronograma', label: 'Cronograma 16 Sem' },
+      { type: 'scroll', target: '#entregas-requisitos', label: 'Entregas & Requisitos' },
+      { type: 'scroll', target: '#investimento', label: 'Modelo de Parceria' },
+      { type: 'scroll', target: '#proximos-passos', label: 'Próximos Passos' },
+      { type: 'scroll', target: '#contato', label: 'Largada da Operação' }
+    ];
+
+    let currentStepIndex = -1;
+
+    function scrollToElement(el) {
+      if (!el) return;
+      const yOffset = -70; // offset para cabeçalho
+      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    function advanceToNextStep() {
+      // Determinar próximo passo baseado na posição atual se for o primeiro clique ou usuário rolou livremente
+      currentStepIndex++;
+      if (currentStepIndex >= presentationSteps.length) {
+        // Voltar ao topo suavemente se chegou ao fim
+        currentStepIndex = -1;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (floatingBtnLabel) floatingBtnLabel.textContent = 'Iniciar Apresentação';
+        return;
+      }
+
+      const step = presentationSteps[currentStepIndex];
+      const targetEl = document.querySelector(step.target);
+
+      if (!targetEl) {
+        advanceToNextStep();
+        return;
+      }
+
+      // Rolar até o elemento
+      scrollToElement(targetEl);
+
+      // Se for um passo de aba, acionar o clique da aba correspondente
+      if (step.type === 'tab') {
+        const tabs = targetEl.querySelectorAll(step.pillClass);
+        if (tabs && tabs[step.tabIndex]) {
+          tabs[step.tabIndex].click();
+        }
+      }
+
+      // Atualizar label do botão com o próximo alvo
+      const nextStep = presentationSteps[currentStepIndex + 1];
+      if (floatingBtnLabel) {
+        if (nextStep) {
+          floatingBtnLabel.textContent = 'Próximo: ' + nextStep.label;
+        } else {
+          floatingBtnLabel.textContent = 'Concluir Apresentação';
+        }
+      }
+    }
+
+    floatingBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      advanceToNextStep();
+    });
+
+    // Detectar scroll manual para sincronizar o índice mais próximo
+    let scrollSyncTimeout;
+    window.addEventListener('scroll', () => {
+      clearTimeout(scrollSyncTimeout);
+      scrollSyncTimeout = setTimeout(() => {
+        const scrollPos = window.scrollY + 180;
+        for (let i = presentationSteps.length - 1; i >= 0; i--) {
+          const step = presentationSteps[i];
+          const el = document.querySelector(step.target);
+          if (el && el.offsetTop <= scrollPos) {
+            // Se o usuário rolou além, atualiza suavemente o rótulo do próximo passo
+            if (i > currentStepIndex) {
+              currentStepIndex = i;
+              const nextStep = presentationSteps[currentStepIndex + 1];
+              if (floatingBtnLabel) {
+                floatingBtnLabel.textContent = nextStep ? ('Próximo: ' + nextStep.label) : 'Concluir Apresentação';
+              }
+            }
+            break;
+          }
+        }
+      }, 150);
+    }, { passive: true });
+  }
+
 });
