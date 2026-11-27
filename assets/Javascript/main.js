@@ -413,116 +413,127 @@ document.addEventListener('DOMContentLoaded', () => {
   const floatingBtnLabel = document.getElementById('floating-btn-label');
 
   if (floatingBtn) {
-    const presentationSteps = [
-      { type: 'scroll', target: '#objetivos', label: 'Objetivos DCO' },
-      { type: 'scroll', target: '#impacto-operacao', label: 'Resultados & Metas' },
-      { type: 'scroll', target: '#modulos', label: '6 Módulos' },
-      { type: 'scroll', target: '#fase-1-bloco', label: 'Fase 1: Motor Comercial' },
-      { type: 'tab', target: '#crm-campo', tabIndex: 0, pillClass: '.crm-tab-pill', label: 'CRM: Funil Kanban' },
-      { type: 'tab', target: '#crm-campo', tabIndex: 1, pillClass: '.crm-tab-pill', label: 'CRM: Check-in GPS' },
-      { type: 'tab', target: '#crm-campo', tabIndex: 2, pillClass: '.crm-tab-pill', label: 'CRM: Upload Fotos' },
-      { type: 'tab', target: '#propostas-bi', tabIndex: 0, pillClass: '.prop-tab-pill', label: 'Propostas: PDF Oficial' },
-      { type: 'tab', target: '#propostas-bi', tabIndex: 1, pillClass: '.prop-tab-pill', label: 'Propostas: WhatsApp' },
-      { type: 'tab', target: '#propostas-bi', tabIndex: 2, pillClass: '.prop-tab-pill', label: 'Propostas: Comissões' },
-      { type: 'scroll', target: '#fase-2-bloco', label: 'Fase 2: Captação Ativa' },
-      { type: 'tab', target: '#inteligencia-mercado', tabIndex: 0, pillClass: '.radar-tab-pill', label: 'Radar: Prospecção' },
-      { type: 'tab', target: '#inteligencia-mercado', tabIndex: 1, pillClass: '.radar-tab-pill', label: 'Radar: Desassistidas' },
-      { type: 'tab', target: '#inteligencia-mercado', tabIndex: 2, pillClass: '.radar-tab-pill', label: 'Radar: Roteirização' },
-      { type: 'tab', target: '#indicacoes', tabIndex: 0, pillClass: '.indica-tab-pill', label: 'Indicações: Link Próprio' },
-      { type: 'tab', target: '#indicacoes', tabIndex: 1, pillClass: '.indica-tab-pill', label: 'Indicações: Comissão' },
-      { type: 'tab', target: '#indicacoes', tabIndex: 2, pillClass: '.indica-tab-pill', label: 'Indicações: Notificação' },
-      { type: 'scroll', target: '#fase-3-bloco', label: 'Fase 3: Telemetria NOC' },
-      { type: 'tab', target: '#telemetria', tabIndex: 0, pillClass: '.noc-tab-pill', label: 'NOC: Zabbix & Grafana' },
-      { type: 'tab', target: '#telemetria', tabIndex: 1, pillClass: '.noc-tab-pill', label: 'NOC: Alertas WhatsApp' },
-      { type: 'tab', target: '#telemetria', tabIndex: 2, pillClass: '.noc-tab-pill', label: 'NOC: Portais Unificados' },
-      { type: 'tab', target: '#area-cliente', tabIndex: 0, pillClass: '.cliente-tab-pill', label: 'Pós-Venda: Relatório' },
-      { type: 'tab', target: '#area-cliente', tabIndex: 1, pillClass: '.cliente-tab-pill', label: 'Pós-Venda: Planos O&M' },
-      { type: 'tab', target: '#area-cliente', tabIndex: 2, pillClass: '.cliente-tab-pill', label: 'Pós-Venda: Retenção' },
-      { type: 'scroll', target: '#cronograma', label: 'Cronograma 16 Sem' },
+    // Sequência obrigatória e completa de apresentação:
+    // Passa por todas as seções e OBRIGATORIAMENTE por todas as 3 abas de cada um dos 6 módulos!
+    const steps = [
+      // 1. Abertura e Objetivos
+      { type: 'scroll', target: '#objetivos', label: 'Objetivos Levantados' },
+      
+      // 2. Impacto e Metas
+      { type: 'scroll', target: '#impacto-operacao', label: 'Eficiência & Metas' },
+      
+      // 3. Apresentação dos 6 Módulos
+      { type: 'scroll', target: '#modulos', label: 'Escopo dos 6 Módulos' },
+
+      // --- FASE 1: MOTOR COMERCIAL ---
+      { type: 'scroll', target: '#fase-1-bloco', label: 'Abertura Fase 1' },
+      
+      // Módulo 02: CRM Solar de Campo (3 opções)
+      { type: 'tab', target: '#crm-campo', pillClass: '.crm-tab-pill', index: 0, label: 'CRM: 1. Funil Kanban' },
+      { type: 'tab', target: '#crm-campo', pillClass: '.crm-tab-pill', index: 1, label: 'CRM: 2. Check-in GPS' },
+      { type: 'tab', target: '#crm-campo', pillClass: '.crm-tab-pill', index: 2, label: 'CRM: 3. Upload de Fotos' },
+
+      // Módulo 03: Gerador de Propostas & BI (3 opções)
+      { type: 'tab', target: '#propostas-bi', pillClass: '.prop-tab-pill', index: 0, label: 'Propostas: 1. PDF Oficial' },
+      { type: 'tab', target: '#propostas-bi', pillClass: '.prop-tab-pill', index: 1, label: 'Propostas: 2. WhatsApp' },
+      { type: 'tab', target: '#propostas-bi', pillClass: '.prop-tab-pill', index: 2, label: 'Propostas: 3. Margens & Bônus' },
+
+      // --- FASE 2: CAPTAÇÃO ATIVA & INDICAÇÕES ---
+      { type: 'scroll', target: '#fase-2-bloco', label: 'Abertura Fase 2' },
+
+      // Módulo 01: Radar de Telhados (3 opções)
+      { type: 'tab', target: '#inteligencia-mercado', pillClass: '.radar-tab-pill', index: 0, label: 'Radar: 1. Prospecção Telhados' },
+      { type: 'tab', target: '#inteligencia-mercado', pillClass: '.radar-tab-pill', index: 1, label: 'Radar: 2. Usinas Sem Suporte' },
+      { type: 'tab', target: '#inteligencia-mercado', pillClass: '.radar-tab-pill', index: 2, label: 'Radar: 3. Roteiro de Visitas' },
+
+      // Módulo 04: Canal de Indicações (3 opções)
+      { type: 'tab', target: '#indicacoes', pillClass: '.indica-tab-pill', index: 0, label: 'Indicações: 1. Link Próprio' },
+      { type: 'tab', target: '#indicacoes', pillClass: '.indica-tab-pill', index: 1, label: 'Indicações: 2. Comissão por kWp' },
+      { type: 'tab', target: '#indicacoes', pillClass: '.indica-tab-pill', index: 2, label: 'Indicações: 3. Avisos WhatsApp' },
+
+      // --- FASE 3: TELEMETRIA NOC & PÓS-VENDA ---
+      { type: 'scroll', target: '#fase-3-bloco', label: 'Abertura Fase 3' },
+
+      // Módulo 05: Telemetria Zabbix + Grafana (3 opções)
+      { type: 'tab', target: '#telemetria', pillClass: '.noc-tab-pill', index: 0, label: 'NOC: 1. Zabbix & Grafana' },
+      { type: 'tab', target: '#telemetria', pillClass: '.noc-tab-pill', index: 1, label: 'NOC: 2. Alertas no WhatsApp' },
+      { type: 'tab', target: '#telemetria', pillClass: '.noc-tab-pill', index: 2, label: 'NOC: 3. Portais Unificados' },
+
+      // Módulo 06: Área do Cliente & Recorrência (3 opções)
+      { type: 'tab', target: '#area-cliente', pillClass: '.cliente-tab-pill', index: 0, label: 'Pós-Venda: 1. Relatório Mensal' },
+      { type: 'tab', target: '#area-cliente', pillClass: '.cliente-tab-pill', index: 1, label: 'Pós-Venda: 2. Planos de O&M' },
+      { type: 'tab', target: '#area-cliente', pillClass: '.cliente-tab-pill', index: 2, label: 'Pós-Venda: 3. Expansão & Baterias' },
+
+      // 4. Fechamento da Proposta
+      { type: 'scroll', target: '#cronograma', label: 'Cronograma 16 Semanas' },
       { type: 'scroll', target: '#entregas-requisitos', label: 'Entregas & Requisitos' },
-      { type: 'scroll', target: '#investimento', label: 'Modelo de Parceria' },
+      { type: 'scroll', target: '#investimento', label: 'Modelo de Parceria R$ 0' },
       { type: 'scroll', target: '#proximos-passos', label: 'Próximos Passos' },
       { type: 'scroll', target: '#contato', label: 'Largada da Operação' }
     ];
 
-    let currentStepIndex = -1;
+    let currentStep = -1;
 
-    function scrollToElement(el) {
-      if (!el) return;
-      const yOffset = -70; // offset para cabeçalho
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-
-    function advanceToNextStep() {
-      // Determinar próximo passo baseado na posição atual se for o primeiro clique ou usuário rolou livremente
-      currentStepIndex++;
-      if (currentStepIndex >= presentationSteps.length) {
-        // Voltar ao topo suavemente se chegou ao fim
-        currentStepIndex = -1;
+    function executeStep(stepIdx) {
+      if (stepIdx < 0) stepIdx = 0;
+      if (stepIdx >= steps.length) {
+        // Fim da apresentação: rolar suavemente ao topo para recomeçar
+        currentStep = -1;
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (floatingBtnLabel) floatingBtnLabel.textContent = 'Iniciar Apresentação';
         return;
       }
 
-      const step = presentationSteps[currentStepIndex];
+      currentStep = stepIdx;
+      const step = steps[currentStep];
       const targetEl = document.querySelector(step.target);
 
       if (!targetEl) {
-        advanceToNextStep();
+        console.warn('Target not found for step:', step);
+        executeStep(stepIdx + 1);
         return;
       }
 
-      // Rolar até o elemento
-      scrollToElement(targetEl);
+      // 1. Rolar para o elemento
+      const rect = targetEl.getBoundingClientRect();
+      const isVisible = rect.top >= 40 && rect.bottom <= (window.innerHeight || document.documentElement.clientHeight);
+      
+      // Se não estiver bem visível na viewport ou for mudança de seção, faz a rolagem
+      if (!isVisible || step.type === 'scroll' || step.index === 0) {
+        const yOffset = -80; // folga para cabeçalho
+        const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
 
-      // Se for um passo de aba, acionar o clique da aba correspondente
+      // 2. Se for passo de aba, clica exatamente na aba
       if (step.type === 'tab') {
-        const tabs = targetEl.querySelectorAll(step.pillClass);
-        if (tabs && tabs[step.tabIndex]) {
-          tabs[step.tabIndex].click();
+        const pills = targetEl.querySelectorAll(step.pillClass);
+        if (pills && pills[step.index]) {
+          pills[step.index].click();
         }
       }
 
-      // Atualizar label do botão com o próximo alvo
-      const nextStep = presentationSteps[currentStepIndex + 1];
+      // 3. Atualizar o rótulo do botão mostrando o que virá no PRÓXIMO clique
+      const nextStepIdx = currentStep + 1;
       if (floatingBtnLabel) {
-        if (nextStep) {
-          floatingBtnLabel.textContent = 'Próximo: ' + nextStep.label;
+        if (nextStepIdx < steps.length) {
+          floatingBtnLabel.textContent = 'Próximo: ' + steps[nextStepIdx].label;
         } else {
-          floatingBtnLabel.textContent = 'Concluir Apresentação';
+          floatingBtnLabel.textContent = 'Concluir Apresentação ✓';
         }
       }
     }
 
+    // Clique no botão flutuante avança rigorosamente 1 passo por clique
     floatingBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      advanceToNextStep();
+      executeStep(currentStep + 1);
     });
 
-    // Detectar scroll manual para sincronizar o índice mais próximo
-    let scrollSyncTimeout;
-    window.addEventListener('scroll', () => {
-      clearTimeout(scrollSyncTimeout);
-      scrollSyncTimeout = setTimeout(() => {
-        const scrollPos = window.scrollY + 180;
-        for (let i = presentationSteps.length - 1; i >= 0; i--) {
-          const step = presentationSteps[i];
-          const el = document.querySelector(step.target);
-          if (el && el.offsetTop <= scrollPos) {
-            // Se o usuário rolou além, atualiza suavemente o rótulo do próximo passo
-            if (i > currentStepIndex) {
-              currentStepIndex = i;
-              const nextStep = presentationSteps[currentStepIndex + 1];
-              if (floatingBtnLabel) {
-                floatingBtnLabel.textContent = nextStep ? ('Próximo: ' + nextStep.label) : 'Concluir Apresentação';
-              }
-            }
-            break;
-          }
-        }
-      }, 150);
-    }, { passive: true });
+    // Label inicial
+    if (floatingBtnLabel && steps[0]) {
+      floatingBtnLabel.textContent = 'Próximo: ' + steps[0].label;
+    }
   }
 
 });
