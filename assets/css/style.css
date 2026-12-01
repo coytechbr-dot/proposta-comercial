@@ -2197,3 +2197,511 @@ body {
     font-size: 13px;
   }
 }
+
+/* ==========================================================================
+   MINI DEMONSTRAÇÕES INTERATIVAS MINIMALISTAS (TODOS OS 6 MÓDULOS)
+   ========================================================================== */
+.mini-demo-box {
+  margin-top: 32px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+}
+
+.mini-demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.mini-demo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mini-demo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  display: inline-block;
+}
+
+.mini-demo-hint {
+  font-size: 12px;
+  color: var(--color-text-subtle);
+  font-weight: 500;
+}
+
+.mini-demo-panel {
+  display: none;
+}
+
+.mini-demo-panel.active {
+  display: block;
+  animation: miniDemoFade 0.22s ease;
+}
+
+@keyframes miniDemoFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Primitivas Minimalistas Compartilhadas --- */
+.md-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.md-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.md-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .md-grid-2,
+  .md-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.md-surface {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.md-surface.is-selected,
+.md-surface.is-done {
+  border-color: var(--color-primary);
+  background: #F4F9FC;
+}
+
+.md-surface.is-ok {
+  border-color: #A7F3D0;
+  background: #F0FDF4;
+}
+
+.md-surface.is-warn {
+  border-color: #FDE68A;
+  background: #FFFBEB;
+}
+
+.md-clickable {
+  cursor: pointer;
+}
+
+.md-clickable:hover {
+  border-color: #B8D3E4;
+}
+
+.md-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin: 0;
+}
+
+.md-sub {
+  font-size: 12.5px;
+  color: var(--color-text-subtle);
+  margin: 2px 0 0;
+}
+
+.md-metric-label {
+  display: block;
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  margin-bottom: 2px;
+}
+
+.md-metric-val {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.md-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: #F1F5F9;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+
+.md-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.md-status.s-blue { background: #EBF5FF; color: #1D4ED8; }
+.md-status.s-purple { background: #F3E8FF; color: #6D28D9; }
+.md-status.s-amber { background: #FEF3C7; color: #B45309; }
+.md-status.s-green { background: #ECFDF5; color: #047857; }
+.md-status.s-red { background: #FEF2F2; color: #B91C1C; }
+
+.md-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-primary);
+  background: var(--color-primary);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.md-btn:hover {
+  background: #234963;
+  border-color: #234963;
+}
+
+.md-btn.is-ok {
+  background: #059669;
+  border-color: #059669;
+}
+
+.md-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.md-btn-ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.md-btn-ghost.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.md-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.md-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.md-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(47, 95, 128, 0.35);
+  cursor: pointer;
+}
+
+.md-bar-track {
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.md-bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 999px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.md-bar-fill.f-green { background: #10B981; }
+.md-bar-fill.f-amber { background: #F59E0B; }
+
+.md-wa-bubble {
+  background: #F0FDF4;
+  border: 1px solid #DCFCE7;
+  border-radius: 14px;
+  padding: 12px 15px;
+  font-size: 13px;
+  color: #14532D;
+  line-height: 1.45;
+}
+
+/* --- 1. KANBAN ULTRA-MINIMALISTA (Módulo 02 · Recurso 1) --- */
+.mini-kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .mini-kanban-grid {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.mk-col {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 158px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+@media (max-width: 900px) {
+  .mk-col {
+    min-width: 215px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
+.mk-col.is-over {
+  background: #EBF4FA;
+  border-color: var(--color-primary);
+  border-style: dashed;
+}
+
+.mk-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.mk-col-name {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.mk-col-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+  background: #E2E8F0;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mk-col.has-card .mk-col-count {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.mk-dropzone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 104px;
+  cursor: pointer;
+}
+
+.mk-empty-slot {
+  border: 1px dashed #CBD5E1;
+  border-radius: 10px;
+  min-height: 98px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  color: #94A3B8;
+  text-align: center;
+  padding: 10px;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.mk-col.is-over .mk-empty-slot,
+.mk-dropzone:hover .mk-empty-slot {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.mk-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 12px 13px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.mk-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 16px rgba(47, 95, 128, 0.14);
+}
+
+.mk-card:active {
+  cursor: grabbing;
+}
+
+.mk-card.is-dragging {
+  opacity: 0.5;
+  transform: scale(0.98);
+}
+
+.mk-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mk-client {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin: 0;
+}
+
+.mk-grip {
+  color: #94A3B8;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.mk-meta {
+  font-size: 12px;
+  color: var(--color-text-subtle);
+  margin: 0;
+}
+
+/* --- Mini Radar Pins (Módulo 01 · Recurso 1) --- */
+.md-map-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .md-map-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.md-route-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.md-route-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.md-route-arrow {
+  color: #94A3B8;
+  font-size: 13px;
+}
+
+.md-link-field {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: var(--color-primary);
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 200px;
+}
+

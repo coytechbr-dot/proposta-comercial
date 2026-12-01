@@ -713,6 +713,107 @@
             </div>
           </div>
         </div>
+
+        <!-- Demonstração Minimalista: Módulo 02 (CRM Solar de Campo) -->
+        <div class="mini-demo-box" data-demo-module="crm">
+          <div class="mini-demo-bar">
+            <span class="mini-demo-label"><span class="mini-demo-dot"></span><span data-demo-title>Demonstração · Funil Kanban Solar</span></span>
+            <span class="mini-demo-hint" data-demo-hint>Arraste o card ou clique na coluna</span>
+          </div>
+
+          <!-- 1. Funil Kanban Solar -->
+          <div class="mini-demo-panel active" data-demo-panel="kanban">
+            <div class="mini-kanban-grid" id="mini-kanban-board">
+              <div class="mk-col has-card" data-col="0">
+                <div class="mk-col-head">
+                  <span class="mk-col-name">Atendimento Comercial</span>
+                  <span class="mk-col-count">1</span>
+                </div>
+                <div class="mk-dropzone" data-drop="0">
+                  <div class="mk-card" id="mk-lead-card" draggable="true">
+                    <div class="mk-card-head">
+                      <p class="mk-client">Roberto Mendes</p>
+                      <span class="mk-grip" aria-hidden="true">⠿</span>
+                    </div>
+                    <p class="mk-meta">14,2 kWp · R$ 48.900</p>
+                    <div><span class="md-status s-blue" id="mk-lead-status">Atendimento comercial</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mk-col" data-col="1">
+                <div class="mk-col-head">
+                  <span class="mk-col-name">Visita Técnica</span>
+                  <span class="mk-col-count">0</span>
+                </div>
+                <div class="mk-dropzone" data-drop="1">
+                  <div class="mk-empty-slot">Soltar aqui</div>
+                </div>
+              </div>
+
+              <div class="mk-col" data-col="2">
+                <div class="mk-col-head">
+                  <span class="mk-col-name">Proposta</span>
+                  <span class="mk-col-count">0</span>
+                </div>
+                <div class="mk-dropzone" data-drop="2">
+                  <div class="mk-empty-slot">Soltar aqui</div>
+                </div>
+              </div>
+
+              <div class="mk-col" data-col="3">
+                <div class="mk-col-head">
+                  <span class="mk-col-name">Fechado</span>
+                  <span class="mk-col-count">0</span>
+                </div>
+                <div class="mk-dropzone" data-drop="3">
+                  <div class="mk-empty-slot">Soltar aqui</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Check-in GPS Obrigatório -->
+          <div class="mini-demo-panel" data-demo-panel="gps">
+            <div class="md-surface md-row" id="demo-gps-card">
+              <div>
+                <p class="md-title">Roberto Mendes · Cond. Palmeiras</p>
+                <p class="md-sub">Distância do telhado: 12m (raio máximo 50m)</p>
+              </div>
+              <div class="md-pills">
+                <span class="md-status s-amber" id="demo-gps-status">Aguardando check-in</span>
+                <button type="button" class="md-btn" id="demo-gps-btn">Validar GPS</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Upload de Faturas e Fotos -->
+          <div class="mini-demo-panel" data-demo-panel="upload">
+            <div class="md-grid-3">
+              <div class="md-surface md-clickable md-row" data-upload-item="fatura">
+                <div>
+                  <p class="md-title">Conta de Energia</p>
+                  <p class="md-sub">1.350 kWh/mês</p>
+                </div>
+                <span class="md-status">Anexar</span>
+              </div>
+              <div class="md-surface md-clickable md-row" data-upload-item="padrao">
+                <div>
+                  <p class="md-title">Padrão Elétrico</p>
+                  <p class="md-sub">Disjuntor 63A</p>
+                </div>
+                <span class="md-status">Anexar</span>
+              </div>
+              <div class="md-surface md-clickable md-row" data-upload-item="telhado">
+                <div>
+                  <p class="md-title">Foto do Telhado</p>
+                  <p class="md-sub">Cerâmica · Norte</p>
+                </div>
+                <span class="md-status">Anexar</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Seção 2 (Módulo 03): Gerador de Propostas em 1 Clique -->
@@ -776,6 +877,74 @@
               <img id="prop-showcase-img" src="assets/imagem/feat-04-pdf.jpg"
                 alt="Painel de indicadores comerciais e geração de propostas DCO" loading="lazy" width="800" height="500"
                 style="transition: opacity 0.25s ease;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Demonstração Minimalista: Módulo 03 (Gerador de Propostas) -->
+        <div class="mini-demo-box" data-demo-module="prop">
+          <div class="mini-demo-bar">
+            <span class="mini-demo-label"><span class="mini-demo-dot"></span><span data-demo-title>Demonstração · PDF Oficial DCO</span></span>
+            <span class="mini-demo-hint" data-demo-hint>Selecione o consumo para simular</span>
+          </div>
+
+          <!-- 1. PDF Oficial DCO -->
+          <div class="mini-demo-panel active" data-demo-panel="pdf">
+            <div class="md-row" style="margin-bottom:12px">
+              <div class="md-pills">
+                <button type="button" class="md-btn-ghost" data-pdf-kwh="600">600 kWh</button>
+                <button type="button" class="md-btn-ghost active" data-pdf-kwh="1000">1.000 kWh</button>
+                <button type="button" class="md-btn-ghost" data-pdf-kwh="1500">1.500 kWh</button>
+              </div>
+              <button type="button" class="md-btn" id="demo-pdf-btn">Gerar PDF</button>
+            </div>
+            <div class="md-grid-3">
+              <div class="md-surface">
+                <span class="md-metric-label">Potência</span>
+                <span class="md-metric-val" id="demo-pdf-kwp">10,4 kWp</span>
+              </div>
+              <div class="md-surface">
+                <span class="md-metric-label">Economia mensal</span>
+                <span class="md-metric-val" id="demo-pdf-econ">R$ 890/mês</span>
+              </div>
+              <div class="md-surface">
+                <span class="md-metric-label">Payback estimado</span>
+                <span class="md-metric-val" id="demo-pdf-payback">3,4 anos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Disparo WhatsApp Instantâneo -->
+          <div class="mini-demo-panel" data-demo-panel="wpp">
+            <div class="md-row">
+              <div class="md-wa-bubble" style="flex:1;min-width:240px">
+                <strong>Proposta_DCO_14kWp.pdf</strong> · Olá Roberto, segue sua simulação solar com economia de R$ 1.150/mês.
+              </div>
+              <div class="md-pills">
+                <span class="md-status s-blue" id="demo-wpp-status">Pronto para envio</span>
+                <button type="button" class="md-btn" id="demo-wpp-btn">Enviar WhatsApp</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Cálculo de Comissões e Margem -->
+          <div class="mini-demo-panel" data-demo-panel="margem">
+            <div class="md-row" style="margin-bottom:12px">
+              <div style="flex:1;min-width:200px">
+                <span class="md-metric-label">Desconto aplicado: <strong id="demo-desc-val">3%</strong></span>
+                <input type="range" min="0" max="10" value="3" class="md-slider" id="demo-desc-slider" aria-label="Desconto aplicado">
+              </div>
+              <span class="md-status s-green" id="demo-margem-status">Margem aprovada</span>
+            </div>
+            <div class="md-grid-2">
+              <div class="md-surface">
+                <span class="md-metric-label">Margem líquida DCO</span>
+                <span class="md-metric-val" id="demo-margem-val">25%</span>
+              </div>
+              <div class="md-surface">
+                <span class="md-metric-label">Comissão consultor</span>
+                <span class="md-metric-val" id="demo-comissao-val">R$ 1.956</span>
+              </div>
             </div>
           </div>
         </div>
@@ -868,6 +1037,85 @@
             </div>
           </div>
         </div>
+
+        <!-- Demonstração Minimalista: Módulo 01 (Inteligência de Mercado) -->
+        <div class="mini-demo-box" data-demo-module="radar">
+          <div class="mini-demo-bar">
+            <span class="mini-demo-label"><span class="mini-demo-dot"></span><span data-demo-title>Demonstração · Prospecção de Telhados</span></span>
+            <span class="mini-demo-hint" data-demo-hint>Clique em um imóvel para prospectar</span>
+          </div>
+
+          <!-- 1. Prospecção de Telhados -->
+          <div class="mini-demo-panel active" data-demo-panel="telhados">
+            <div class="md-map-strip">
+              <div class="md-surface md-clickable md-row" data-radar-lead="jardins">
+                <div>
+                  <p class="md-title">Cond. Jardins</p>
+                  <p class="md-sub">Fatura ~R$ 1.800</p>
+                </div>
+                <span class="md-status s-blue">Prospectar</span>
+              </div>
+              <div class="md-surface md-clickable md-row" data-radar-lead="galpao">
+                <div>
+                  <p class="md-title">Galpão Norte</p>
+                  <p class="md-sub">Fatura ~R$ 4.200</p>
+                </div>
+                <span class="md-status s-blue">Prospectar</span>
+              </div>
+              <div class="md-surface md-clickable md-row" data-radar-lead="centro">
+                <div>
+                  <p class="md-title">Comércio Centro</p>
+                  <p class="md-sub">Fatura ~R$ 2.600</p>
+                </div>
+                <span class="md-status s-blue">Prospectar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Usinas Desassistidas -->
+          <div class="mini-demo-panel" data-demo-panel="desassistidas">
+            <div class="md-grid-3">
+              <div class="md-surface md-clickable md-row" data-orphan-item="silva">
+                <div>
+                  <p class="md-title">Usina Silva · 18 kWp</p>
+                  <p class="md-sub">Sem integrador</p>
+                </div>
+                <span class="md-status s-amber">Abordar</span>
+              </div>
+              <div class="md-surface md-clickable md-row" data-orphan-item="mercado">
+                <div>
+                  <p class="md-title">Mercado Sul · 45 kWp</p>
+                  <p class="md-sub">Sem integrador</p>
+                </div>
+                <span class="md-status s-amber">Abordar</span>
+              </div>
+              <div class="md-surface md-clickable md-row" data-orphan-item="sitio">
+                <div>
+                  <p class="md-title">Sítio Vista · 12 kWp</p>
+                  <p class="md-sub">Sem integrador</p>
+                </div>
+                <span class="md-status s-amber">Abordar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Roteirização de Visitas -->
+          <div class="mini-demo-panel" data-demo-panel="rotas">
+            <div class="md-row">
+              <div class="md-route-line" id="demo-route-stops">
+                <span class="md-route-stop">09:00 Cond. A</span>
+                <span class="md-route-arrow">→</span>
+                <span class="md-route-stop">10:30 Cond. B</span>
+                <span class="md-route-arrow">→</span>
+                <span class="md-route-stop">14:00 Galpão C</span>
+              </div>
+              <div class="md-pills">
+                <span class="md-status" id="demo-route-km">42 km</span>
+                <button type="button" class="md-btn" id="demo-route-btn">Otimizar Rota</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Seção 4 (Módulo 04): Canal de Indicações & Parceiros -->
@@ -930,6 +1178,58 @@
               <img id="indica-showcase-img" src="assets/imagem/feat-10-link.jpg"
                 alt="Painel de rastreamento de parceiros e indicações DCO Solar" loading="lazy" width="800" height="500"
                 style="transition: opacity 0.25s ease;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Demonstração Minimalista: Módulo 04 (Canal de Indicações) -->
+        <div class="mini-demo-box" data-demo-module="indica">
+          <div class="mini-demo-bar">
+            <span class="mini-demo-label"><span class="mini-demo-dot"></span><span data-demo-title>Demonstração · Link Próprio do Indicador</span></span>
+            <span class="mini-demo-hint" data-demo-hint>Teste o link do parceiro</span>
+          </div>
+
+          <!-- 1. Link Próprio do Indicador -->
+          <div class="mini-demo-panel active" data-demo-panel="link">
+            <div class="md-row">
+              <div class="md-link-field">dcosolar.com/indica/carlos-parceiro</div>
+              <div class="md-pills">
+                <span class="md-status s-blue" id="demo-link-count">3 indicações</span>
+                <button type="button" class="md-btn" id="demo-copy-btn">Copiar link</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Comissão Automatizada -->
+          <div class="mini-demo-panel" data-demo-panel="comissao">
+            <div class="md-row">
+              <div class="md-pills">
+                <button type="button" class="md-btn-ghost" data-indica-kwp="8">8 kWp</button>
+                <button type="button" class="md-btn-ghost active" data-indica-kwp="15">15 kWp</button>
+                <button type="button" class="md-btn-ghost" data-indica-kwp="30">30 kWp</button>
+              </div>
+              <div class="md-pills" style="gap:14px">
+                <div>
+                  <span class="md-metric-label">Bônus do parceiro</span>
+                  <span class="md-metric-val" id="demo-indica-bonus">R$ 750</span>
+                </div>
+                <span class="md-status s-green">Liberado no contrato</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Notificação WhatsApp -->
+          <div class="mini-demo-panel" data-demo-panel="notif">
+            <div class="md-row" style="margin-bottom:10px">
+              <div class="md-pills">
+                <button type="button" class="md-btn-ghost active" data-notif-step="visita">1. Visita</button>
+                <button type="button" class="md-btn-ghost" data-notif-step="proposta">2. Proposta</button>
+                <button type="button" class="md-btn-ghost" data-notif-step="fechado">3. Assinado</button>
+              </div>
+              <span class="md-status s-green" id="demo-notif-status">Aviso automático</span>
+            </div>
+            <div class="md-wa-bubble" id="demo-notif-msg">
+              Olá Carlos! Sua indicação (Roberto Mendes) acabou de realizar a visita técnica.
             </div>
           </div>
         </div>
@@ -1023,6 +1323,64 @@
             </div>
           </div>
         </div>
+
+        <!-- Demonstração Minimalista: Módulo 05 (Telemetria NOC) -->
+        <div class="mini-demo-box" data-demo-module="noc">
+          <div class="mini-demo-bar">
+            <span class="mini-demo-label"><span class="mini-demo-dot"></span><span data-demo-title>Demonstração · Zabbix & Grafana Unificados</span></span>
+            <span class="mini-demo-hint" data-demo-hint>Telemetria ao vivo das usinas</span>
+          </div>
+
+          <!-- 1. Zabbix & Grafana Unificados -->
+          <div class="mini-demo-panel active" data-demo-panel="zabbix">
+            <div class="md-grid-3" style="margin-bottom:12px">
+              <div class="md-surface">
+                <div class="md-row"><span class="md-title">Usina Centro</span><span class="md-status s-green">98%</span></div>
+                <div class="md-bar-track"><div class="md-bar-fill f-green" style="width:98%"></div></div>
+              </div>
+              <div class="md-surface" id="demo-noc-plant">
+                <div class="md-row"><span class="md-title">Usina Sul</span><span class="md-status s-green" id="demo-noc-pct">95%</span></div>
+                <div class="md-bar-track"><div class="md-bar-fill f-green" id="demo-noc-bar" style="width:95%"></div></div>
+              </div>
+              <div class="md-surface">
+                <div class="md-row"><span class="md-title">Galpão Alpha</span><span class="md-status s-green">100%</span></div>
+                <div class="md-bar-track"><div class="md-bar-fill f-green" style="width:100%"></div></div>
+              </div>
+            </div>
+            <div class="md-row">
+              <span class="md-sub" id="demo-noc-msg">Todas as usinas operando normalmente.</span>
+              <button type="button" class="md-btn-ghost" id="demo-noc-toggle">Simular queda</button>
+            </div>
+          </div>
+
+          <!-- 2. Alertas Proativos no WhatsApp -->
+          <div class="mini-demo-panel" data-demo-panel="alertas">
+            <div class="md-surface md-row" id="demo-alerta-card">
+              <div>
+                <p class="md-title">Inversor Growatt #14 · Usina Sul</p>
+                <p class="md-sub">Subgeração detectada há 4 min</p>
+              </div>
+              <div class="md-pills">
+                <span class="md-status s-red" id="demo-alerta-status">Alerta ativo</span>
+                <button type="button" class="md-btn" id="demo-alerta-btn">Notificar técnico</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Zero Consulta Manual em Portais -->
+          <div class="mini-demo-panel" data-demo-panel="unificado">
+            <div class="md-row">
+              <div class="md-pills">
+                <button type="button" class="md-btn-ghost active" data-brand="all">Todas (142)</button>
+                <button type="button" class="md-btn-ghost" data-brand="deye">Deye (48)</button>
+                <button type="button" class="md-btn-ghost" data-brand="growatt">Growatt (39)</button>
+                <button type="button" class="md-btn-ghost" data-brand="huawei">Huawei (31)</button>
+                <button type="button" class="md-btn-ghost" data-brand="solis">Solis (24)</button>
+              </div>
+              <span class="md-status s-green" id="demo-brand-status">142 usinas online · 1 painel</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Seção 6 (Módulo 06): Área do Cliente & Recorrência -->
@@ -1085,6 +1443,75 @@
               <img id="cliente-showcase-img" src="assets/imagem/card-bg-tempo.webp"
                 alt="Área do cliente DCO Solar e relatórios automatizados de economia" loading="lazy" width="800" height="500"
                 style="transition: opacity 0.25s ease;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Demonstração Minimalista: Módulo 06 (Área do Cliente & Recorrência) -->
+        <div class="mini-demo-box" data-demo-module="cliente">
+          <div class="mini-demo-bar">
+            <span class="mini-demo-label"><span class="mini-demo-dot"></span><span data-demo-title>Demonstração · Relatório Mensal WhatsApp</span></span>
+            <span class="mini-demo-hint" data-demo-hint>Alterne o mês para ver o resumo</span>
+          </div>
+
+          <!-- 1. Relatório Mensal WhatsApp -->
+          <div class="mini-demo-panel active" data-demo-panel="relatorio">
+            <div class="md-row" style="margin-bottom:12px">
+              <div class="md-pills">
+                <button type="button" class="md-btn-ghost" data-rep-month="out">Outubro</button>
+                <button type="button" class="md-btn-ghost active" data-rep-month="nov">Novembro</button>
+                <button type="button" class="md-btn-ghost" data-rep-month="dez">Dezembro</button>
+              </div>
+              <span class="md-status s-green">Enviado no WhatsApp</span>
+            </div>
+            <div class="md-grid-3">
+              <div class="md-surface">
+                <span class="md-metric-label">Economia no mês</span>
+                <span class="md-metric-val" id="demo-rep-econ">R$ 1.180</span>
+              </div>
+              <div class="md-surface">
+                <span class="md-metric-label">Energia gerada</span>
+                <span class="md-metric-val" id="demo-rep-kwh">1.410 kWh</span>
+              </div>
+              <div class="md-surface">
+                <span class="md-metric-label">CO₂ evitado</span>
+                <span class="md-metric-val" id="demo-rep-co2">112 kg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Planos de O&M Solar -->
+          <div class="mini-demo-panel" data-demo-panel="planos">
+            <div class="md-grid-2">
+              <div class="md-surface md-row is-ok">
+                <div>
+                  <p class="md-title">Preventiva Semestral</p>
+                  <p class="md-sub">Limpeza + termografia · R$ 149/mês</p>
+                </div>
+                <button type="button" class="md-btn" id="demo-om-btn">Agendar visita</button>
+              </div>
+              <div class="md-surface md-row">
+                <div>
+                  <p class="md-title">Monitoramento VIP</p>
+                  <p class="md-sub">NOC 24/7 + suporte · R$ 89/mês</p>
+                </div>
+                <span class="md-status s-green">Ativo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Retenção de Longo Prazo -->
+          <div class="mini-demo-panel" data-demo-panel="retencao">
+            <div class="md-row">
+              <div>
+                <p class="md-title">Consumo subiu +28% nos últimos 3 meses</p>
+                <p class="md-sub" id="demo-up-detail">Sugestão: adicionar +4 módulos (+2,2 kWp)</p>
+              </div>
+              <div class="md-pills">
+                <button type="button" class="md-btn-ghost active" data-upgrade="modulos">+4 Módulos</button>
+                <button type="button" class="md-btn-ghost" data-upgrade="bateria">Bateria</button>
+                <span class="md-status s-blue" id="demo-up-status">Upgrade pronto</span>
+              </div>
             </div>
           </div>
         </div>
